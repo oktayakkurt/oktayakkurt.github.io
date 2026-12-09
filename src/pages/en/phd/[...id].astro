@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleHeader from '../../../components/ArticleHeader.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('phd');
+  return items
+    .filter((e) => e.data.lang === 'en')
+    .map((e) => ({ params: { id: e.id }, props: { entry: e } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const meta = [entry.data.course ?? '', entry.data.topic ?? ''].filter(Boolean);
+---
+<BaseLayout lang="en" active="phd" title={entry.data.title}>
+  <ArticleHeader lang="en" title={entry.data.title} backKey="common.backHome" backHref="/phd" meta={meta} />
+  <article class="prose"><Content /></article>
+</BaseLayout>

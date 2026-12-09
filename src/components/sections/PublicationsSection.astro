@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const pubs = (await getCollection('publications'))
+  .sort((a, b) => b.data.year - a.data.year);
+
+// Yıla göre grupla
+const byYear = new Map<number, typeof pubs>();
+for (const pub of pubs) {
+  const arr = byYear.get(pub.data.year) ?? [];
+  arr.push(pub);
+  byYear.set(pub.data.year, arr);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+
+const typeLabel = (ty: string) => t(`pub.type.${ty}` as any);
+---
+
+<h1>{t('pub.title')}</h1>
+<p class="lead">{t('pub.intro')}</p>
+
+{pubs.length === 0 && <p class="muted">{t('pub.empty')}</p>}
+
+{years.map((year) => (
+  <section>
+    <h2>{year}</h2>
+    <div class="stack">
+      {byYear.get(year)!.map((pub) => (
+        <article class="card">
+          <div class="meta-row">
+            <span class="badge">{typeLabel(pub.data.type)}</span>
+            {pub.data.venue && <span>{pub.data.venue}</span>}
+          </div>
+          <h3 style="margin:.4em 0 .2em">{pub.data.title}</h3>
+          <p class="muted small" style="margin:0 0 .4em">{pub.data.authors}</p>
+          {pub.data.abstract && (
+            <details>
+              <summary class="small">{t('pub.abstract')}</summary>
+              <p class="small" style="margin:.5em 0 0">{pub.data.abstract}</p>
+            </details>
+          )}
+          <div class="inline-links small" style="margin-top:.6em">
+            {pub.data.pdf && <a href={pub.data.pdf}>{t('pub.pdf')}</a>}
+            {pub.data.doi && <a href={`https://doi.org/${pub.data.doi}`} target="_blank" rel="noopener">{t('pub.doi')}</a>}
+            {pub.data.url && <a href={pub.data.url} target="_blank" rel="noopener">{t('pub.link')}</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+))}

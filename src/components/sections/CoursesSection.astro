@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import { useTranslations, localizedPath, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = (path: string) => localizedPath(lang, path);
+
+const courses = (await getCollection('courses'))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+---
+
+<h1>{t('courses.title')}</h1>
+<p class="lead">{t('courses.intro')}</p>
+
+{courses.length === 0 && <p class="muted">{t('courses.empty')}</p>}
+
+<div class="stack">
+  {courses.map((c) => (
+    <a class="card" href={p(`/courses/${c.id}`)}>
+      <div class="meta-row">
+        {c.data.level && <span class="badge">{t(`courses.level.${c.data.level}` as any)}</span>}
+        {c.data.term && <span>{c.data.term}</span>}
+      </div>
+      <h3 style="margin:.4em 0 .2em">{c.data.title}</h3>
+      {c.data.summary && <p class="muted small" style="margin:0">{c.data.summary}</p>}
+    </a>
+  ))}
+</div>

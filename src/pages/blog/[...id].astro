@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleHeader from '../../components/ArticleHeader.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts
+    .filter((e) => e.data.lang === 'tr' && !e.data.draft)
+    .map((e) => ({ params: { id: e.id }, props: { entry: e } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const fmt = (d: Date) => d.toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' });
+const meta = [fmt(entry.data.date), ...entry.data.tags.map((t) => `#${t}`)];
+---
+<BaseLayout lang="tr" active="blog" title={entry.data.title} description={entry.data.description}>
+  <ArticleHeader lang="tr" title={entry.data.title} backKey="blog.back" backHref="/blog" meta={meta} />
+  <article class="prose"><Content /></article>
+</BaseLayout>

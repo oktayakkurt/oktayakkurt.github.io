@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import { useTranslations, localizedPath, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = (path: string) => localizedPath(lang, path);
+
+const items = (await getCollection('phd'))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+---
+
+<h1>{t('phd.title')}</h1>
+<p class="lead">{t('phd.intro')}</p>
+
+{items.length === 0 && <p class="muted">{t('phd.empty')}</p>}
+
+<div class="stack">
+  {items.map((it) => (
+    <a class="card" href={p(`/phd/${it.id}`)}>
+      <div class="meta-row">
+        {it.data.course && <span class="badge">{it.data.course}</span>}
+        {it.data.topic && <span>{it.data.topic}</span>}
+      </div>
+      <h3 style="margin:.4em 0 .2em">{it.data.title}</h3>
+      {it.data.summary && <p class="muted small" style="margin:0">{it.data.summary}</p>}
+    </a>
+  ))}
+</div>

@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogSection from '../../components/sections/BlogSection.astro';
+import { useTranslations } from '../../i18n/ui';
+const t = useTranslations('tr');
+---
+<BaseLayout lang="tr" active="blog" title={t('blog.title')}>
+  <BlogSection lang="tr" />
+</BaseLayout>

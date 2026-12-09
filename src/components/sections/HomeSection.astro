@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import { useTranslations, localizedPath, type Lang } from '../../i18n/ui';
+import { site } from '../../config';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = (path: string) => localizedPath(lang, path);
+
+const posts = (await getCollection('blog'))
+  .filter((e) => e.data.lang === lang && !e.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const sections = [
+  { key: 'publications', href: '/publications', label: t('nav.publications') },
+  { key: 'courses', href: '/courses', label: t('nav.courses') },
+  { key: 'phd', href: '/phd', label: t('nav.phd') },
+  { key: 'blog', href: '/blog', label: t('nav.blog') },
+];
+---
+
+<section class="hero">
+  <p class="badge">{site.title[lang]}</p>
+  <h1>{site.name}</h1>
+  <p class="lead">{site.affiliation[lang]}</p>
+  <p class="bio">{site.bio[lang]}</p>
+
+  <div class="inline-links actions">
+    <a class="btn btn-solid" href={p('/publications')}>{t('home.cta.publications')}</a>
+    <a class="btn" href={p('/courses')}>{t('home.cta.courses')}</a>
+  </div>
+</section>
+
+<section>
+  <h2>{t('home.research')}</h2>
+  <div class="tags">
+    {site.research[lang].map((r) => <span class="tag">{r}</span>)}
+  </div>
+</section>
+
+<section>
+  <h2>{t('home.sections')}</h2>
+  <div class="grid-2">
+    {sections.map((s) => (
+      <a class="card section-card" href={p(s.href)}>{s.label} →</a>
+    ))}
+  </div>
+</section>
+
+{posts.length > 0 && (
+  <section>
+    <h2>{t('home.latest')}</h2>
+    <div class="stack">
+      {posts.map((post) => (
+        <a class="card" href={p(`/blog/${post.id}`)}>
+          <div class="meta-row">{fmt(post.data.date)}</div>
+          <strong class="post-title">{post.data.title}</strong>
+          {post.data.description && <p class="muted small" style="margin:.3em 0 0">{post.data.description}</p>}
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+<section>
+  <h2>{t('home.links')}</h2>
+  <div class="inline-links">
+    {site.links.map((l) => (
+      <a href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.label}</a>
+    ))}
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+  </div>
+</section>
+
+<style>
+  .hero { padding: 1rem 0 1.5rem; }
+  .hero h1 { margin-top: .3em; }
+  .bio { max-width: 58ch; color: var(--ink-soft); }
+  .actions { margin-top: 1.4rem; }
+  .section-card { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
+  .section-card:hover { text-decoration: none; color: var(--accent); }
+  .post-title { display: block; margin-top: .2em; font-size: 1.05rem; }
+</style>

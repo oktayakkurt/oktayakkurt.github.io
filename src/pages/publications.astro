@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationsSection from '../components/sections/PublicationsSection.astro';
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations('tr');
+---
+<BaseLayout lang="tr" active="publications" title={t('pub.title')}>
+  <PublicationsSection lang="tr" />
+</BaseLayout>

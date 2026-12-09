@@ -1,0 +1,32 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../config';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container wide footer-inner">
+    <span>© {year} {site.name}. {t('footer.rights')}</span>
+    <span class="inline-links">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 1.5rem 0;
+    font-size: .88rem;
+    color: var(--ink-faint);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
+  }
+</style>

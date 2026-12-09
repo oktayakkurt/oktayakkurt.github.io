@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleHeader from '../../components/ArticleHeader.astro';
+import { useTranslations } from '../../i18n/ui';
+
+export async function getStaticPaths() {
+  const courses = await getCollection('courses');
+  return courses
+    .filter((c) => c.data.lang === 'tr')
+    .map((c) => ({ params: { id: c.id }, props: { entry: c } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const t = useTranslations('tr');
+const meta = [
+  entry.data.level ? t(`courses.level.${entry.data.level}` as any) : '',
+  entry.data.term ?? '',
+].filter(Boolean);
+---
+<BaseLayout lang="tr" active="courses" title={entry.data.title}>
+  <ArticleHeader lang="tr" title={entry.data.title} backKey="common.backHome" backHref="/courses" meta={meta} />
+  <article class="prose"><Content /></article>
+</BaseLayout>
