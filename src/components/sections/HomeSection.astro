@@ -48,12 +48,6 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
         <a class="btn btn--secondary" href="#yayinlar">{t('action.publications')}</a>
       </div>
     </div>
-    <dl class="hero__facts">
-      <div><dt>{t('home.fact.role')}</dt><dd>{t('home.fact.roleValue')}</dd></div>
-      <div><dt>{t('home.fact.dept')}</dt><dd>{t('home.fact.deptValue')}</dd></div>
-      <div><dt>{t('home.fact.focus')}</dt><dd>{t('home.fact.focusValue')}</dd></div>
-      <div><dt>{t('home.fact.pubs')}</dt><dd>{allPubs.length}</dd></div>
-    </dl>
   </div></div>
 </section>
 
@@ -88,41 +82,6 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
               {tool.name}
             </span>
           </li>
-        ))}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section g2m" id="deneyim" aria-labelledby="deneyim-h">
-  <div class="wrap grid grid--top">
-    <div class="span-6 stack-4">
-      <div class="section-head">
-        <h2 id="deneyim-h">{t('home.timeline.h2')}</h2>
-        <p>{t('home.timeline.line')}</p>
-      </div>
-      <p class="t-label">{t('home.timeline.path')}</p>
-      <ul class="rows timeline">
-        {site.timeline.map((item) => (
-          <li>
-            <span class="rows__name">{item.what[lang]}</span>
-            <p>{item.where[lang]} · {item.when[lang]}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="t-label">{t('home.timeline.languages')}</p>
-      <ul class="rows">
-        {site.languages[lang].map((l) => (
-          <li><span class="rows__name">{l.name}</span><span class="rows__value muted">{l.level}</span></li>
-        ))}
-      </ul>
-    </div>
-    <div class="span-6 stack-4 col-side">
-      <p class="t-label">{t('home.timeline.thesis')}</p>
-      <p class="thesis__title">{site.thesisTitle[lang]}</p>
-      <ul class="rows timeline">
-        {site.thesis[lang].map((s) => (
-          <li><span class="rows__name">{s.name}</span><p>{s.line}</p></li>
         ))}
       </ul>
     </div>
