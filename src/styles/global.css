@@ -22,6 +22,7 @@
 /* the second column starts on the first list's label line: the head sits over the first column only */
 @media (min-width: 1024px) { .col-side { padding-top: var(--side-top, 0px); } }
 .pubs__doi { grid-column: 1; justify-self: start; }
+.thesis__title { font-size: var(--t-lead); line-height: 1.4; max-width: 36ch; }
 .teach-side { display: grid; gap: var(--s-8); align-content: start; }
 .pubs--rest > li:first-child { padding-top: var(--s-4); }
 
@@ -31,7 +32,7 @@
 }
 /* the taller tablet screen (820x1180) holds the two lists stacked, each in two columns */
 @media (min-width: 800px) and (max-width: 1023px) {
-  #arastirma .grid > .span-6, #dersler .grid > .span-6 { grid-column: 1 / -1; }
+  #arastirma .grid > .span-6, #dersler .grid > .span-6, #deneyim .grid > .span-6 { grid-column: 1 / -1; }
   #arastirma .rows:not(.tools) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter, 24px); }
   #arastirma .rows:not(.tools) > li:nth-child(2) { padding-top: 0; }
 }

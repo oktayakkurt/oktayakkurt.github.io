@@ -58,38 +58,34 @@ export const site = {
     { name: 'Blender', icon: 'blender' },
   ] as { name: string; icon?: string }[],
 
-  // Eğitim ve deneyim (yeniden eskiye)
+  // Görev (eğitim kurumları bilerek gösterilmiyor)
   timeline: [
     {
       when: { tr: 'Mart 2022’den beri', en: 'Since March 2022' },
       what: { tr: 'Araştırma görevlisi, Bilgisayar ve Öğretim Teknolojileri Eğitimi', en: 'Research assistant, Computer Education and Instructional Technology' },
       where: { tr: 'ODTÜ, Ankara', en: 'METU, Ankara' },
     },
-    {
-      when: { tr: 'Ekim 2024', en: 'October 2024' },
-      what: { tr: 'Yüksek lisans (tezli), Bilgisayar ve Öğretim Teknolojileri Eğitimi', en: 'M.A. with thesis, Computer Education and Instructional Technology' },
-      where: { tr: 'Gazi Üniversitesi, Ankara · danışman Prof. Dr. Sibel Somyürek', en: 'Gazi University, Ankara · supervisor Prof. Dr. Sibel Somyürek' },
-    },
-    {
-      when: { tr: 'Haziran 2019', en: 'June 2019' },
-      what: { tr: 'Lisans, Bilgisayar ve Öğretim Teknolojileri Eğitimi', en: 'B.A., Computer Education and Instructional Technology' },
-      where: { tr: 'Ondokuz Mayıs Üniversitesi, Samsun', en: 'Ondokuz Mayıs University, Samsun' },
-    },
   ] satisfies { when: Localized; what: Localized; where: Localized }[],
 
-  // Yüksek lisans tez araştırmasının adımları (ters yüz Python dersi, 2022–2024)
+  // Yüksek lisans tezinin konusu ve araştırma adımları (ters yüz Python dersi, 2022–2024)
+  thesisTitle: {
+    tr: 'Ters yüz öğrenme ortamında akademik başarı, aşırı güven ve akademik erteleme',
+    en: 'Academic achievement, overconfidence and academic procrastination in a flipped learning environment',
+  } satisfies Localized,
   thesis: {
     tr: [
       { name: 'Veri', line: '12 haftalık LMS ve ödev teslim izleri, ölçekler ve görüşmeler.' },
       { name: 'Dizi analizi', line: 'Haftalık davranışlar kategorik dizi olarak, R ve Python ile.' },
       { name: 'Profiller', line: 'Ward kümeleme ve silhouette ile davranış profilleri.' },
       { name: 'Karşılaştırma', line: 'Mann–Whitney U ve Kruskal–Wallis ile karşılaştırma.' },
+      { name: 'İzleme çerçevesi', line: 'Erken tespit, profil ayrımı, hedefli destek ve sürekli izleme.' },
     ],
     en: [
       { name: 'Data', line: '12 weeks of LMS and submission traces, scales and interviews.' },
       { name: 'Sequence analysis', line: 'Weekly behaviour as categorical sequences, in R and Python.' },
       { name: 'Profiles', line: 'Ward clustering and silhouettes for behaviour profiles.' },
       { name: 'Comparison', line: 'Mann–Whitney U and Kruskal–Wallis comparisons.' },
+      { name: 'Monitoring framework', line: 'Early identification, profile differentiation, targeted support, continuous monitoring.' },
     ],
   } satisfies Record<Lang, { name: string; line: string }[]>,
 
@@ -102,11 +98,11 @@ export const site = {
   // Asistanlık yaptığı dersler (ODTÜ BÖTE; adlar ceit.metu.edu.tr ders listelerinden)
   assisted: [
     { code: 'CEIT 207', tr: 'Öğretim Materyali Tasarımı ve Kullanımı', en: 'Design and Use of Instructional Material' },
-    { code: 'CEIT 210', tr: 'Programlama Dilleri I', en: 'Programming Languages I' },
-    { code: 'CEIT 211', tr: 'Programlama Dilleri II', en: 'Programming Languages II' },
+    { code: 'CEIT 210', tr: 'Programlama Dilleri I (Python)', en: 'Programming Languages I (Python)' },
+    { code: 'CEIT 211', tr: 'Programlama Dilleri II (Java)', en: 'Programming Languages II (Java)' },
     { code: 'CEIT 218', tr: 'Eğitimde Grafik ve Animasyon', en: 'Graphics and Animation in Education' },
     { code: 'CEIT 225', tr: 'Öğretim Tasarımı', en: 'Instructional Design' },
-    { code: 'CEIT 503', tr: 'Eğitim İstatistiği', en: 'Educational Statistics' },
+    { code: 'CEIT 503', tr: 'Eğitim İstatistiği (SPSS)', en: 'Educational Statistics (SPSS)' },
   ] satisfies ({ code: string } & Localized)[],
 
   // Akademik / sosyal bağlantılar (footer'da görünür). Gerçek profil adreslerinizi ekleyin;
