@@ -11,14 +11,12 @@ const { lang, title, backKey, backHref, meta = [] } = Astro.props;
 const t = useTranslations(lang);
 const p = (path: string) => localizedPath(lang, path);
 ---
-<a class="small muted back" href={p(backHref)}>{t(backKey)}</a>
-<h1 style="margin-top:.4em">{title}</h1>
-{meta.length > 0 && (
-  <div class="meta-row" style="margin-bottom:1.5rem">
-    {meta.map((m) => <span>{m}</span>)}
-  </div>
-)}
-
-<style>
-  .back { display: inline-block; margin-bottom: .3rem; }
-</style>
+<header class="page__head">
+  <a class="link page__back" href={p(backHref)}>{t(backKey)}</a>
+  <h1>{title}</h1>
+  {meta.length > 0 && (
+    <div class="meta-row">
+      {meta.map((m) => <span>{m}</span>)}
+    </div>
+  )}
+</header>

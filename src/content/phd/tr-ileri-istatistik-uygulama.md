@@ -10,7 +10,7 @@ order: 1
 
 ## Uygulama
 
-Bu notta doktora dersinde ele aldığımız doğrusal regresyon örneğini ve çözümünü paylaşıyorum.
+Bu notta lisansüstü dersinde ele aldığımız doğrusal regresyon örneğini ve çözümünü paylaşıyorum.
 
 ### Problem
 

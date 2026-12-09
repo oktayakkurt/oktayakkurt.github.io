@@ -2,87 +2,189 @@
 import { getCollection } from 'astro:content';
 import { useTranslations, localizedPath, type Lang } from '../../i18n/ui';
 import { site } from '../../config';
+import Pub from '../PubRow.astro';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const p = (path: string) => localizedPath(lang, path);
 
+const allPubs = await getCollection('publications');
+// published first, newest first; work under review after them
+const pubs = allPubs
+  .sort((a, b) =>
+    (a.data.status === 'review' ? 1 : 0) - (b.data.status === 'review' ? 1 : 0) ||
+    (b.data.year ?? 9999) - (a.data.year ?? 9999))
+  .slice(0, 4);
+const pubsA = pubs.slice(0, 2);
+const pubsB = pubs.slice(2);
+
 const posts = (await getCollection('blog'))
   .filter((e) => e.data.lang === lang && !e.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+
+const notes = (await getCollection('phd'))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title))
+  .slice(0, 1);
+
+const courses = (await getCollection('courses'))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title))
   .slice(0, 3);
 
-const fmt = (d: Date) =>
-  d.toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-
-const sections = [
-  { key: 'publications', href: '/publications', label: t('nav.publications') },
-  { key: 'courses', href: '/courses', label: t('nav.courses') },
-  { key: 'phd', href: '/phd', label: t('nav.phd') },
-  { key: 'blog', href: '/blog', label: t('nav.blog') },
-];
+const typeLabel = (ty: string) => t(`pub.type.${ty}` as any);
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 ---
 
-<section class="hero">
-  <p class="badge">{site.title[lang]}</p>
-  <h1>{site.name}</h1>
-  <p class="lead">{site.affiliation[lang]}</p>
-  <p class="bio">{site.bio[lang]}</p>
-
-  <div class="inline-links actions">
-    <a class="btn btn-solid" href={p('/publications')}>{t('home.cta.publications')}</a>
-    <a class="btn" href={p('/courses')}>{t('home.cta.courses')}</a>
-  </div>
-</section>
-
-<section>
-  <h2>{t('home.research')}</h2>
-  <div class="tags">
-    {site.research[lang].map((r) => <span class="tag">{r}</span>)}
-  </div>
-</section>
-
-<section>
-  <h2>{t('home.sections')}</h2>
-  <div class="grid-2">
-    {sections.map((s) => (
-      <a class="card section-card" href={p(s.href)}>{s.label} →</a>
-    ))}
-  </div>
-</section>
-
-{posts.length > 0 && (
-  <section>
-    <h2>{t('home.latest')}</h2>
-    <div class="stack">
-      {posts.map((post) => (
-        <a class="card" href={p(`/blog/${post.id}`)}>
-          <div class="meta-row">{fmt(post.data.date)}</div>
-          <strong class="post-title">{post.data.title}</strong>
-          {post.data.description && <p class="muted small" style="margin:.3em 0 0">{post.data.description}</p>}
-        </a>
-      ))}
+<section class="hero hero--statement" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text hero__in">
+    <div>
+      <h1 id="hero-h">{t('home.hero.h1')}</h1>
+      <p class="hero__lead">{t('home.hero.lead')}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={`mailto:${site.email}`}>{t('action.email')}<Fragment set:html={arrow} /></a>
+        <a class="btn btn--secondary" href="#yayinlar">{t('action.publications')}</a>
+      </div>
     </div>
-  </section>
-)}
+    <dl class="hero__facts">
+      <div><dt>{t('home.fact.role')}</dt><dd>{t('home.fact.roleValue')}</dd></div>
+      <div><dt>{t('home.fact.dept')}</dt><dd>{t('home.fact.deptValue')}</dd></div>
+      <div><dt>{t('home.fact.ma')}</dt><dd>{t('home.fact.maValue')}</dd></div>
+      <div><dt>{t('home.fact.pubs')}</dt><dd>{allPubs.length}</dd></div>
+    </dl>
+  </div></div>
+</section>
 
-<section>
-  <h2>{t('home.links')}</h2>
-  <div class="inline-links">
-    {site.links.map((l) => (
-      <a href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.label}</a>
-    ))}
-    <a href={`mailto:${site.email}`}>{site.email}</a>
+<section class="section statement" id="profil" data-moment="word-highlight" aria-label={t('home.profile.label')}>
+  <div class="wrap">
+    <p class="t-label">{t('home.profile.label')}</p>
+    <p class="mo-wh__text" set:html={site.profile[lang]} />
   </div>
 </section>
 
-<style>
-  .hero { padding: 1rem 0 1.5rem; }
-  .hero h1 { margin-top: .3em; }
-  .bio { max-width: 58ch; color: var(--ink-soft); }
-  .actions { margin-top: 1.4rem; }
-  .section-card { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
-  .section-card:hover { text-decoration: none; color: var(--accent); }
-  .post-title { display: block; margin-top: .2em; font-size: 1.05rem; }
-</style>
+<section class="section g2m" id="arastirma" aria-labelledby="arastirma-h">
+  <div class="wrap grid grid--top">
+    <div class="span-6 stack-4">
+      <div class="section-head">
+        <h2 id="arastirma-h">{t('home.research.h2')}</h2>
+        <p>{t('home.research.line')}</p>
+      </div>
+      <p class="t-label">{t('home.research.topics')}</p>
+      <ul class="rows">
+        {site.research[lang].map((r) => <li><span class="rows__name">{r}</span></li>)}
+      </ul>
+    </div>
+    <div class="span-6 stack-4 col-side">
+      <p class="t-label">{t('home.research.tools')}</p>
+      <ul class="rows tools">
+        {site.tools.map((tool) => (
+          <li>
+            <span class="rows__name tools__name">
+              {tool.icon
+                ? <img class="ic ic-24" src={`/assets/icons/${tool.icon.includes('.') ? tool.icon : `${tool.icon}.svg`}`} alt="" width="24" height="24" loading="lazy" decoding="async" />
+                : <span class="tools__blank" aria-hidden="true"></span>}
+              {tool.name}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section g2m" id="deneyim" aria-labelledby="deneyim-h">
+  <div class="wrap grid grid--top">
+    <div class="span-6 stack-4">
+      <div class="section-head">
+        <h2 id="deneyim-h">{t('home.timeline.h2')}</h2>
+        <p>{t('home.timeline.line')}</p>
+      </div>
+      <p class="t-label">{t('home.timeline.path')}</p>
+      <ul class="rows timeline">
+        {site.timeline.map((item) => (
+          <li>
+            <span class="rows__name">{item.what[lang]}</span>
+            <p>{item.where[lang]} · {item.when[lang]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="span-6 stack-4 col-side">
+      <p class="t-label">{t('home.timeline.thesis')}</p>
+      <ul class="rows timeline">
+        {site.thesis[lang].map((s) => (
+          <li><span class="rows__name">{s.name}</span><p>{s.line}</p></li>
+        ))}
+      </ul>
+      <p class="t-label">{t('home.timeline.languages')}</p>
+      <ul class="rows">
+        {site.languages[lang].map((l) => (
+          <li><span class="rows__name">{l.name}</span><span class="rows__value muted">{l.level}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section g2m" id="yayinlar" aria-labelledby="yayinlar-h">
+  <div class="wrap">
+    <div>
+      <div class="section-head">
+        <h2 id="yayinlar-h">{t('home.pubs.h2')}</h2>
+        <p>{t('home.pubs.line')}</p>
+      </div>
+      <ul class="rows pubs">
+        {pubsA.map((pub) => <Pub pub={pub} />)}
+      </ul>
+    </div>
+    <div>
+      <ul class="rows pubs pubs--rest">
+        {pubsB.map((pub) => <Pub pub={pub} />)}
+      </ul>
+      <p class="section-foot"><a class="link" href={p('/publications')}>{t('action.allPubs')}<Fragment set:html={arrow} /></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section g2m" id="dersler" aria-labelledby="dersler-h">
+  <div class="wrap grid grid--top">
+    <div class="span-6 stack-4">
+      <div class="section-head">
+        <h2 id="dersler-h">{t('home.teach.h2')}</h2>
+        <p>{t('home.teach.line')}</p>
+      </div>
+      <p class="t-label">{t('home.teach.assisted')}</p>
+      <ul class="rows">
+        {site.assisted.map((c) => <li><span class="rows__name">{c[lang]}</span><span class="rows__value muted">{c.code}</span></li>)}
+      </ul>
+    </div>
+    <div class="span-6 col-side teach-side">
+        <div class="stack-4">
+          <p class="t-label">{t('home.teach.materials')}</p>
+          <ul class="rows">
+            {courses.map((c) => (
+              <li>
+                <a class="rows__name link" href={p(`/courses/${c.id}`)}>{c.data.title}</a>
+                <p class="muted">{[c.data.level && t(`courses.level.${c.data.level}` as any), c.data.term].filter(Boolean).join(' · ')}</p>
+              </li>
+            ))}
+          </ul>
+          <a class="link" href={p('/courses')}>{t('action.allCourses')}<Fragment set:html={arrow} /></a>
+        </div>
+        <div class="stack-4">
+          <p class="t-label">{t('home.teach.writing')}</p>
+          <ul class="rows">
+            {posts.map((post) => (
+              <li><a class="rows__name link" href={p(`/blog/${post.id}`)}>{post.data.title}</a></li>
+            ))}
+            {notes.map((n) => (
+              <li><a class="rows__name link" href={p(`/phd/${n.id}`)}>{n.data.title}</a></li>
+            ))}
+          </ul>
+          <a class="link" href={p('/blog')}>{t('action.allPosts')}<Fragment set:html={arrow} /></a>
+        </div>
+    </div>
+  </div>
+</section>

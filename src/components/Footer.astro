@@ -1,32 +1,67 @@
 ---
-import { useTranslations, type Lang } from '../i18n/ui';
+import { useTranslations, localizedPath, languages, type Lang } from '../i18n/ui';
 import { site } from '../config';
-interface Props { lang: Lang; }
-const { lang } = Astro.props;
+interface Props { lang: Lang; home?: boolean; }
+const { lang, home = false } = Astro.props;
 const t = useTranslations(lang);
+const p = (path: string) => localizedPath(lang, path);
 const year = new Date().getFullYear();
+const otherLang: Lang = lang === 'tr' ? 'en' : 'tr';
+const currentPath = Astro.url.pathname.replace(/^\/en/, '') || '/';
+// the footer row fills the 12 columns: the name column takes what the 2-column link groups leave
+const ledeSpan = 12 - 2 * (site.links.length > 0 ? 4 : 3);
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 ---
 
-<footer class="site-footer">
-  <div class="container wide footer-inner">
-    <span>© {year} {site.name}. {t('footer.rights')}</span>
-    <span class="inline-links">
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-    </span>
+<footer class="footer closing g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">{t('home.close.h2')}</h2>
+        <p>{t('home.close.line')}</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href={`mailto:${site.email}`}>{t('action.email')}<Fragment set:html={arrow} /></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class={`span-${ledeSpan} stack-4`}>
+          <a class="nav__logo" href={home ? '#top' : p('/')}><span class="mark" data-mark="stack" aria-hidden="true"></span>{site.name}</a>
+          <p class="footer__lede">{t('footer.lede')}</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>{t('footer.site')}</h3>
+          <ul>
+            <li><a href={home ? '#arastirma' : `${p('/')}#arastirma`}>{t('nav.research')}</a></li>
+            <li><a href={p('/publications')}>{t('nav.publications')}</a></li>
+            <li><a href={p('/courses')}>{t('nav.courses')}</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>{t('footer.writing')}</h3>
+          <ul>
+            <li><a href={p('/phd')}>{t('nav.phd')}</a></li>
+            <li><a href={p('/blog')}>{t('nav.blog')}</a></li>
+          </ul>
+        </div>
+        {site.links.length > 0 && (
+          <div class="span-2 footer__col">
+            <h3>{t('footer.links')}</h3>
+            <ul>
+              {site.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}
+            </ul>
+          </div>
+        )}
+        <div class="span-2 footer__col">
+          <h3>{t('footer.lang')}</h3>
+          <ul>
+            <li><a href={localizedPath(otherLang, currentPath)} hreflang={otherLang} lang={otherLang}>{languages[otherLang]}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; {year} {site.name}</span>
+        <div class="socials"></div>
+      </div>
+    </div>
   </div>
 </footer>
-
-<style>
-  .site-footer {
-    border-top: 1px solid var(--line);
-    padding: 1.5rem 0;
-    font-size: .88rem;
-    color: var(--ink-faint);
-  }
-  .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    gap: .75rem;
-    flex-wrap: wrap;
-  }
-</style>

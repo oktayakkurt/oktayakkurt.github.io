@@ -1,22 +1,23 @@
 ---
-import { useTranslations, localizedPath, type Lang } from '../i18n/ui';
+import { useTranslations, localizedPath, languages, type Lang } from '../i18n/ui';
 import { site } from '../config';
 
 interface Props {
   lang: Lang;
-  /** Aktif bölüm (vurgulamak için): home | publications | courses | phd | blog */
+  /** Aktif bölüm (vurgulamak için): publications | courses | phd | blog */
   active?: string;
+  home?: boolean;
 }
-const { lang, active } = Astro.props;
+const { lang, active, home = false } = Astro.props;
 const t = useTranslations(lang);
 const p = (path: string) => localizedPath(lang, path);
 
 const nav = [
-  { key: 'home', href: '/', label: t('nav.home') },
-  { key: 'publications', href: '/publications', label: t('nav.publications') },
-  { key: 'courses', href: '/courses', label: t('nav.courses') },
-  { key: 'phd', href: '/phd', label: t('nav.phd') },
-  { key: 'blog', href: '/blog', label: t('nav.blog') },
+  { key: 'research', href: home ? '#arastirma' : `${p('/')}#arastirma`, label: t('nav.research') },
+  { key: 'publications', href: p('/publications'), label: t('nav.publications') },
+  { key: 'courses', href: p('/courses'), label: t('nav.courses') },
+  { key: 'phd', href: p('/phd'), label: t('nav.phd') },
+  { key: 'blog', href: p('/blog'), label: t('nav.blog') },
 ];
 
 // Karşı dilin aynı sayfasına bağlantı
@@ -25,78 +26,23 @@ const currentPath = Astro.url.pathname.replace(/^\/en/, '') || '/';
 const switchHref = localizedPath(otherLang, currentPath);
 ---
 
-<header class="site-header">
-  <div class="container wide header-inner">
-    <a class="brand" href={p('/')}>{site.name}</a>
-
-    <nav class="nav">
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">{t('nav.skip')}</a>
+    <a class="nav__logo" href={home ? '#top' : p('/')}><span class="mark" data-mark="stack" aria-hidden="true"></span>{site.name}</a>
+    <nav class="nav__links" aria-label={t('nav.main')}>
       {nav.map((item) => (
-        <a
-          href={p(item.href)}
-          class:list={['nav-link', { active: active === item.key }]}
-        >
-          {item.label}
-        </a>
+        <div class="nav__item">
+          <a class="nav__link" href={item.href} aria-current={active === item.key ? 'page' : undefined}>{item.label}</a>
+        </div>
       ))}
-      <a class="lang-switch" href={switchHref} aria-label="Language">
-        {otherLang.toUpperCase()}
-      </a>
     </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href={switchHref} hreflang={otherLang} lang={otherLang}>{languages[otherLang]}</a>
+      <a class="btn btn--primary" href={`mailto:${site.email}`}>{t('action.email')}</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label={t('nav.menu')}>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+    </button>
   </div>
 </header>
-
-<style>
-  .site-header {
-    border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: saturate(1.2) blur(6px);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: .85rem;
-    padding-bottom: .85rem;
-    flex-wrap: wrap;
-  }
-  .brand {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: 1.15rem;
-    color: var(--ink);
-  }
-  .brand:hover { text-decoration: none; color: var(--accent); }
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 1.1rem;
-    flex-wrap: wrap;
-  }
-  .nav-link {
-    color: var(--ink-soft);
-    font-size: .95rem;
-    padding-bottom: 2px;
-    border-bottom: 2px solid transparent;
-  }
-  .nav-link:hover { color: var(--accent); text-decoration: none; }
-  .nav-link.active { color: var(--ink); border-bottom-color: var(--accent); }
-  .lang-switch {
-    font-size: .8rem;
-    font-weight: 600;
-    letter-spacing: .05em;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: .15em .5em;
-    color: var(--ink-faint);
-  }
-  .lang-switch:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-  @media (max-width: 560px) {
-    .header-inner { justify-content: center; text-align: center; }
-    .nav { gap: .8rem; justify-content: center; }
-  }
-</style>

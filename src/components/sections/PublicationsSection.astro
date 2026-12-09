@@ -7,50 +7,59 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const pubs = (await getCollection('publications'))
-  .sort((a, b) => b.data.year - a.data.year);
+  .sort((a, b) => (b.data.year ?? 9999) - (a.data.year ?? 9999));
 
-// Yıla göre grupla
+// Değerlendirmedekiler en üstte ayrı grup; yayımlananlar yıla göre
+const review = pubs.filter((p) => p.data.status === 'review');
 const byYear = new Map<number, typeof pubs>();
 for (const pub of pubs) {
+  if (pub.data.status === 'review' || pub.data.year === undefined) continue;
   const arr = byYear.get(pub.data.year) ?? [];
   arr.push(pub);
   byYear.set(pub.data.year, arr);
 }
-const years = [...byYear.keys()].sort((a, b) => b - a);
+const groups = [
+  ...(review.length ? [{ label: t('pub.review'), items: review }] : []),
+  ...[...byYear.keys()].sort((a, b) => b - a).map((y) => ({ label: String(y), items: byYear.get(y)! })),
+];
 
 const typeLabel = (ty: string) => t(`pub.type.${ty}` as any);
+// "Akkurt, O., & Somyürek, S. (2026)." — authors already end with a full stop when there is no year
+const cite = (authors: string, year?: number) =>
+  year ? `${authors} (${year}).` : authors.endsWith('.') ? authors : `${authors}.`;
 ---
 
-<h1>{t('pub.title')}</h1>
-<p class="lead">{t('pub.intro')}</p>
+<header class="page__head">
+  <h1>{t('pub.title')}</h1>
+  <p>{t('pub.intro')}</p>
+</header>
 
 {pubs.length === 0 && <p class="muted">{t('pub.empty')}</p>}
 
-{years.map((year) => (
-  <section>
-    <h2>{year}</h2>
-    <div class="stack">
-      {byYear.get(year)!.map((pub) => (
-        <article class="card">
-          <div class="meta-row">
-            <span class="badge">{typeLabel(pub.data.type)}</span>
-            {pub.data.venue && <span>{pub.data.venue}</span>}
-          </div>
-          <h3 style="margin:.4em 0 .2em">{pub.data.title}</h3>
-          <p class="muted small" style="margin:0 0 .4em">{pub.data.authors}</p>
+{groups.map((g) => (
+  <div class="page__group">
+    <h2>{g.label}</h2>
+    <ul class="rows">
+      {g.items.map((pub) => (
+        <li>
+          <span class="rows__name">{pub.data.title}</span>
+          <span class="rows__value muted">{typeLabel(pub.data.type)}</span>
+          <p>{cite(pub.data.authors, pub.data.year)}{pub.data.venue && <Fragment> <em>{pub.data.venue}</em>.</Fragment>}{pub.data.note && ` ${pub.data.note[lang]}.`}</p>
           {pub.data.abstract && (
             <details>
-              <summary class="small">{t('pub.abstract')}</summary>
-              <p class="small" style="margin:.5em 0 0">{pub.data.abstract}</p>
+              <summary>{t('pub.abstract')}</summary>
+              <p>{pub.data.abstract}</p>
             </details>
           )}
-          <div class="inline-links small" style="margin-top:.6em">
-            {pub.data.pdf && <a href={pub.data.pdf}>{t('pub.pdf')}</a>}
-            {pub.data.doi && <a href={`https://doi.org/${pub.data.doi}`} target="_blank" rel="noopener">{t('pub.doi')}</a>}
-            {pub.data.url && <a href={pub.data.url} target="_blank" rel="noopener">{t('pub.link')}</a>}
-          </div>
-        </article>
+          {(pub.data.pdf || pub.data.doi || pub.data.url) && (
+            <div class="rows__links">
+              {pub.data.pdf && <a class="link" href={pub.data.pdf}>{t('pub.pdf')}</a>}
+              {pub.data.doi && <a class="link" href={`https://doi.org/${pub.data.doi}`} rel="noopener">{t('pub.doi')}</a>}
+              {pub.data.url && <a class="link" href={pub.data.url} rel="noopener">{t('pub.link')}</a>}
+            </div>
+          )}
+        </li>
       ))}
-    </div>
-  </section>
+    </ul>
+  </div>
 ))}

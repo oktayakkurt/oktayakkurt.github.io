@@ -12,20 +12,19 @@ const courses = (await getCollection('courses'))
   .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
 ---
 
-<h1>{t('courses.title')}</h1>
-<p class="lead">{t('courses.intro')}</p>
+<header class="page__head">
+  <h1>{t('courses.title')}</h1>
+  <p>{t('courses.intro')}</p>
+</header>
 
 {courses.length === 0 && <p class="muted">{t('courses.empty')}</p>}
 
-<div class="stack">
+<ul class="rows">
   {courses.map((c) => (
-    <a class="card" href={p(`/courses/${c.id}`)}>
-      <div class="meta-row">
-        {c.data.level && <span class="badge">{t(`courses.level.${c.data.level}` as any)}</span>}
-        {c.data.term && <span>{c.data.term}</span>}
-      </div>
-      <h3 style="margin:.4em 0 .2em">{c.data.title}</h3>
-      {c.data.summary && <p class="muted small" style="margin:0">{c.data.summary}</p>}
-    </a>
+    <li>
+      <a class="rows__name link" href={p(`/courses/${c.id}`)}>{c.data.title}</a>
+      <span class="rows__value muted">{[c.data.level && t(`courses.level.${c.data.level}` as any), c.data.term].filter(Boolean).join(' · ')}</span>
+      {c.data.summary && <p>{c.data.summary}</p>}
+    </li>
   ))}
-</div>
+</ul>

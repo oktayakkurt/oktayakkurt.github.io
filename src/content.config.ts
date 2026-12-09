@@ -10,8 +10,10 @@ const publications = defineCollection({
     title: z.string(),
     authors: z.string(),
     venue: z.string().optional(),        // dergi / konferans
-    year: z.number(),
+    year: z.number().optional(),         // değerlendirmedeki çalışmada boş kalabilir
     type: z.enum(['journal', 'conference', 'thesis', 'preprint', 'other']).default('other'),
+    status: z.enum(['published', 'review']).default('published'), // review: hakem değerlendirmesinde
+    note: z.object({ tr: z.string(), en: z.string() }).optional(), // durum notu (iki dilde)
     pdf: z.string().optional(),          // PDF linki
     doi: z.string().optional(),
     url: z.string().optional(),          // yayın sayfası
@@ -32,7 +34,7 @@ const courses = defineCollection({
   }),
 });
 
-// Doktora Ders Notları / Uygulamaları
+// Çalışma notları / uygulamalar (adres: /phd)
 const phd = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/phd' }),
   schema: z.object({

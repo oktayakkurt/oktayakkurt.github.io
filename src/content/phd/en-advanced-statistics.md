@@ -3,14 +3,14 @@ lang: en
 title: "Advanced Statistics — Regression Exercise"
 course: "Advanced Statistical Methods"
 topic: "Linear Regression"
-summary: "A worked regression example I prepared for my doctoral course."
+summary: "A worked regression example I prepared for a graduate course."
 date: 2025-03-15
 order: 1
 ---
 
 ## Exercise
 
-In this note I share the linear regression example and its solution from my PhD course.
+In this note I share the linear regression example and its solution from a graduate course.
 
 ### Problem
 

@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations } from '../i18n/ui';
+interface Props { pub: CollectionEntry<'publications'>; }
+const { pub } = Astro.props;
+const lang = Astro.currentLocale === 'en' ? 'en' : 'tr';
+const t = useTranslations(lang);
+---
+<li>
+  <span class="rows__name">{pub.data.title}</span>
+  <span class="rows__value muted">{pub.data.status === 'review' ? t('pub.review') : pub.data.year}</span>
+  <p>{pub.data.authors} · {t(`pub.type.${pub.data.type}` as any)}{pub.data.venue && `, ${pub.data.venue}`}</p>
+  {pub.data.doi && <a class="link pubs__doi" href={`https://doi.org/${pub.data.doi}`} rel="noopener">DOI</a>}
+</li>

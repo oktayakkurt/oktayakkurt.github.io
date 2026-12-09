@@ -12,20 +12,19 @@ const items = (await getCollection('phd'))
   .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
 ---
 
-<h1>{t('phd.title')}</h1>
-<p class="lead">{t('phd.intro')}</p>
+<header class="page__head">
+  <h1>{t('phd.title')}</h1>
+  <p>{t('phd.intro')}</p>
+</header>
 
 {items.length === 0 && <p class="muted">{t('phd.empty')}</p>}
 
-<div class="stack">
+<ul class="rows">
   {items.map((it) => (
-    <a class="card" href={p(`/phd/${it.id}`)}>
-      <div class="meta-row">
-        {it.data.course && <span class="badge">{it.data.course}</span>}
-        {it.data.topic && <span>{it.data.topic}</span>}
-      </div>
-      <h3 style="margin:.4em 0 .2em">{it.data.title}</h3>
-      {it.data.summary && <p class="muted small" style="margin:0">{it.data.summary}</p>}
-    </a>
+    <li>
+      <a class="rows__name link" href={p(`/phd/${it.id}`)}>{it.data.title}</a>
+      {it.data.course && <span class="rows__value muted">{it.data.course}</span>}
+      {it.data.summary && <p>{it.data.summary}</p>}
+    </li>
   ))}
-</div>
+</ul>

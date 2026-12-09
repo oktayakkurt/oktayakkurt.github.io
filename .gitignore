@@ -13,3 +13,9 @@ npm-debug.log*
 # taste-skill check output
 .taste-skill/
 shots/
+
+# private CV (contains phone number) and source logo files
+*.docx
+/articulate.png.avif
+/maxqda.png.webp
+/spss.webp
