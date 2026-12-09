@@ -34,11 +34,11 @@ const desc = description ?? site.bio[lang];
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
-    <meta property="og:image" content="/share.jpg" />
+    <meta property="og:image" content={new URL("/share.jpg", Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#ffffff" />
-    <!-- <link rel="canonical" href="https://[alan adı]/"> -->
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta name="site-kind" content="other" />
     <meta name="page-type" content="service" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
