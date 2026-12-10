@@ -71,6 +71,21 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       <ul class="rows">
         {site.research[lang].map((r) => <li><span class="rows__name">{r}</span></li>)}
       </ul>
+      {site.links.length > 0 && <p class="t-label">{t('home.research.profiles')}</p>}
+      {site.links.length > 0 && (
+        <ul class="rows tools">
+          {site.links.map((l) => (
+            <li>
+              <a class="rows__name tools__name link" href={l.url} rel="noopener">
+                {l.icon
+                  ? <span class="icon-mono ic" style={`-webkit-mask-image:url(/assets/icons/${l.icon}.svg);mask-image:url(/assets/icons/${l.icon}.svg)`} aria-hidden="true"></span>
+                  : <span class="tools__blank" aria-hidden="true"></span>}
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
     <div class="span-6 stack-4 col-side">
       <p class="t-label">{t('home.research.tools')}</p>
