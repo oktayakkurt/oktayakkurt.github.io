@@ -144,7 +144,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
             {courses.map((c) => (
               <li>
                 <a class="rows__name link" href={p(`/courses/${c.id}`)}>{c.data.title}</a>
-                <p class="muted">{[c.data.level && t(`courses.level.${c.data.level}` as any), c.data.term].filter(Boolean).join(' · ')}</p>
+                {c.data.summary && <p class="teach-side__line">{c.data.summary}</p>}
               </li>
             ))}
           </ul>

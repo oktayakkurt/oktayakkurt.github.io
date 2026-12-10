@@ -2,7 +2,7 @@
 lang: en
 title: "CEIT 133 Programming in Internet Environment: lab examples"
 level: lisans
-summary: "A sample personal web page built with HTML and CSS, in two parts."
+summary: "Two example pages in HTML: document structure, text formatting, lists and links."
 order: 0
 ---
 

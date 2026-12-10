@@ -2,7 +2,7 @@
 lang: tr
 title: "CEIT 133 İnternet Ortamında Programlama: lab örnekleri"
 level: lisans
-summary: "HTML ve CSS ile hazırlanmış örnek bir kişisel web sayfası, iki bölüm halinde."
+summary: "HTML ile hazırlanmış iki örnek sayfa: belge yapısı, metin biçimlendirme, listeler ve bağlantılar."
 order: 0
 ---
 

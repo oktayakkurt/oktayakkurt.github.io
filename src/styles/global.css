@@ -114,3 +114,6 @@
   .prose .lab-row { grid-template-columns: 4.5em minmax(0, 1fr) auto; }
   .prose .labs details { margin-left: calc(4.5em + var(--s-3)); }
 }
+
+/* a course material on the home page: its one-line summary under the title, in the muted colour */
+.teach-side .rows .teach-side__line { color: var(--muted); }
