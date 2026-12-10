@@ -10,5 +10,5 @@ The example pages are hosted on my METU personal page; each link opens the page 
 
 ## Lab 1
 
-- [Lab 1, part 1 [A first web page in HTML]](https://users.metu.edu.tr/oakkurt/Ceit133/Lab1/ceit133_lab1.html)
-- [Lab 1, part 2 [A portfolio page in HTML]](https://users.metu.edu.tr/oakkurt/Ceit133/Lab1/lab1_part2.html)
+- [Lab 1.1 <span class="lab-topic">A first web page in HTML</span>](https://users.metu.edu.tr/oakkurt/Ceit133/Lab1/ceit133_lab1.html)
+- [Lab 1.2 <span class="lab-topic">A portfolio page in HTML</span>](https://users.metu.edu.tr/oakkurt/Ceit133/Lab1/lab1_part2.html)

@@ -85,3 +85,16 @@
 .footer__profile { display: inline-flex; align-items: center; gap: var(--s-2); }
 /* a phone stacks the hero buttons: the logo row sits centred under them, like the publications link */
 @media (max-width: 639px) { .btn-row > .socials { justify-content: center; } }
+/* a list of lab links reads as the site's rows: a hairline between labs, the number in a fixed column, the
+   topic after it in the muted colour between brackets drawn here (brackets typed in the text would read as a
+   placeholder to system.js); a nested list under a lab (its learning objectives) sits under the topic */
+.prose ul:has(> li > a > .lab-topic) { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.prose ul:has(> li > a > .lab-topic) > li { margin: 0; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.prose li > a:has(> .lab-topic) { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) auto; column-gap: var(--s-3); text-decoration: none; }
+.prose li > a:has(> .lab-topic)::after { content: "↗"; color: var(--muted); }
+.prose li > a:has(> .lab-topic):hover::after { color: var(--action); }
+.prose li > a:has(> .lab-topic):hover .lab-topic { color: var(--ink); text-decoration: underline; text-decoration-color: var(--action); text-underline-offset: 3px; }
+.prose .lab-topic { color: var(--muted); }
+.prose .lab-topic::before { content: "["; margin-right: .1em; }
+.prose .lab-topic::after { content: "]"; margin-left: .1em; }
+.prose li:has(> a > .lab-topic) > ul { margin: var(--s-2) 0 0 calc(5.5em + var(--s-3)); font-size: var(--t-small, 15px); color: var(--muted); }
