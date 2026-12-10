@@ -88,6 +88,8 @@ export const ui = {
 
     'footer.rights': 'Tüm hakları saklıdır.',
     'common.backHome': '← Ana sayfa',
+    'courses.back': '← Tüm dersler',
+    'phd.back': '← Tüm notlar',
   },
   en: {
     'nav.home': 'About',
@@ -170,6 +172,8 @@ export const ui = {
 
     'footer.rights': 'All rights reserved.',
     'common.backHome': '← Home',
+    'courses.back': '← All courses',
+    'phd.back': '← All notes',
   },
 } as const;
 
