@@ -1,6 +1,7 @@
 ---
 import { useTranslations, localizedPath, languages, type Lang } from '../i18n/ui';
 import { site } from '../config';
+import Socials from './Socials.astro';
 interface Props { lang: Lang; home?: boolean; }
 const { lang, home = false } = Astro.props;
 const t = useTranslations(lang);
@@ -47,7 +48,12 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
           <div class="span-2 footer__col">
             <h3>{t('footer.links')}</h3>
             <ul>
-              {site.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}
+              {site.links.map((l) => (
+                <li><a class="footer__profile" href={l.url} rel="noopener">
+                  {l.icon && <span class="icon-mono" style={`-webkit-mask-image:url(/assets/icons/${l.icon}.svg);mask-image:url(/assets/icons/${l.icon}.svg)`} aria-hidden="true"></span>}
+                  {l.label}
+                </a></li>
+              ))}
             </ul>
           </div>
         )}
@@ -60,7 +66,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       </div>
       <div class="footer__legal">
         <span>&copy; {year} {site.name}</span>
-        <div class="socials"></div>
+        <Socials />
       </div>
     </div>
   </div>

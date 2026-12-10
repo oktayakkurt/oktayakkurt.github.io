@@ -105,5 +105,41 @@
     "licence": "MIT",
     "url": "https://github.com/vscode-icons/vscode-icons",
     "trademark": false
+  },
+  {
+    "file": "google-scholar.svg",
+    "icon": "simple-icons:googlescholar",
+    "name": "Google Scholar",
+    "kind": "mono",
+    "source": "simple-icons/simple-icons",
+    "author": "Simple Icons Collaborators",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/simple-icons/simple-icons",
+    "trademark": true,
+    "markUrl": "https://scholar.google.com"
+  },
+  {
+    "file": "orcid.svg",
+    "icon": "simple-icons:orcid",
+    "name": "ORCID",
+    "kind": "mono",
+    "source": "simple-icons/simple-icons",
+    "author": "Simple Icons Collaborators",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/simple-icons/simple-icons",
+    "trademark": true,
+    "markUrl": "https://orcid.org"
+  },
+  {
+    "file": "github.svg",
+    "icon": "simple-icons:github",
+    "name": "GitHub",
+    "kind": "mono",
+    "source": "simple-icons/simple-icons",
+    "author": "Simple Icons Collaborators",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/simple-icons/simple-icons",
+    "trademark": true,
+    "markUrl": "https://github.com"
   }
 ]

@@ -80,3 +80,8 @@
 .prose :is(th, td) { border-bottom: 1px solid var(--line); padding: var(--s-3) var(--s-4); text-align: left; }
 .prose img { max-width: 100%; height: auto; border-radius: var(--r-md); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin-block: var(--s-8); }
+
+/* the profile links in the footer carry their logo before the name */
+.footer__profile { display: inline-flex; align-items: center; gap: var(--s-2); }
+/* a phone stacks the hero buttons: the logo row sits centred under them, like the publications link */
+@media (max-width: 639px) { .btn-row > .socials { justify-content: center; } }

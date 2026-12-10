@@ -1,0 +1,15 @@
+---
+import { site } from '../config';
+// profile logos as round icon links; the mark is a mask, so it takes the text colour on every ground
+const links = site.links.filter((l) => l.icon);
+---
+
+{links.length > 0 && (
+  <div class="socials">
+    {links.map((l) => (
+      <a href={l.url} rel="noopener" aria-label={l.label} title={l.label}>
+        <span class="icon-mono" style={`-webkit-mask-image:url(/assets/icons/${l.icon}.svg);mask-image:url(/assets/icons/${l.icon}.svg)`} aria-hidden="true"></span>
+      </a>
+    ))}
+  </div>
+)}

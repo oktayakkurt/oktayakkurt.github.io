@@ -105,11 +105,11 @@ export const site = {
     { code: 'CEIT 503', tr: 'Eğitim İstatistiği (SPSS)', en: 'Educational Statistics (SPSS)' },
   ] satisfies ({ code: string } & Localized)[],
 
-  // Akademik / sosyal bağlantılar (footer'da görünür). Gerçek profil adreslerinizi ekleyin;
-  // boş bırakılırsa bağlantı sütunu hiç gösterilmez.
+  // Akademik / sosyal bağlantılar (ana sayfanın girişinde ve footer'da logolarıyla görünür).
+  // icon: public/assets/icons altındaki .svg dosyası; boş bırakılırsa bağlantı sütunu hiç gösterilmez.
   links: [
-    // { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=...' },
-    // { label: 'ORCID', url: 'https://orcid.org/0000-...' },
-    // { label: 'GitHub', url: 'https://github.com/...' },
-  ] as { label: string; url: string }[],
+    { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=hWWz8hoAAAAJ&hl=en', icon: 'google-scholar' },
+    { label: 'ORCID', url: 'https://orcid.org/0000-0002-3789-9668', icon: 'orcid' },
+    { label: 'GitHub', url: 'https://github.com/oktayakkurt', icon: 'github' },
+  ] as { label: string; url: string; icon?: string }[],
 };

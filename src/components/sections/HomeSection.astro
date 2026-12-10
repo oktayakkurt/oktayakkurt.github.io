@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { useTranslations, localizedPath, type Lang } from '../../i18n/ui';
 import { site } from '../../config';
 import Pub from '../PubRow.astro';
+import Socials from '../Socials.astro';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -46,6 +47,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       <div class="btn-row">
         <a class="btn btn--primary" href={`mailto:${site.email}`}>{t('action.email')}<Fragment set:html={arrow} /></a>
         <a class="btn btn--secondary" href="#yayinlar">{t('action.publications')}</a>
+        <Socials />
       </div>
     </div>
   </div></div>
