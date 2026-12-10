@@ -51,7 +51,9 @@
 .page__head { max-width: 760px; margin-bottom: var(--s-8); display: grid; gap: var(--s-4); }
 .page__head h1 { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: 0; }
 .page__head p { margin: 0; font-size: var(--t-lead); line-height: 1.5; }
+/* a back link carries its own ← in the text, so it drops the forward arrow every .link gets */
 .page__back { justify-self: start; }
+.page__back::after { content: none; }
 .page__group + .page__group { margin-top: var(--s-8); }
 .page__group > h2 { font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); letter-spacing: var(--display-tracking); margin: 0 0 var(--s-5); }
 
