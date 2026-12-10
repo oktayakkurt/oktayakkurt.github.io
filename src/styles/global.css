@@ -85,16 +85,16 @@
 .footer__profile { display: inline-flex; align-items: center; gap: var(--s-2); }
 /* a phone stacks the hero buttons: the logo row sits centred under them, like the publications link */
 @media (max-width: 639px) { .btn-row > .socials { justify-content: center; } }
-/* a list of lab links, one compact row each: the number in a fixed column, the topic after it in the muted
-   colour between brackets drawn here (brackets typed in the text would read as a placeholder to system.js);
-   a CEIT 225 lab adds its worksheet title under the topic, which opens to the learning objectives */
-.prose ul:has(> li > a > .lab-topic) { list-style: none; padding: 0; }
-.prose ul:has(> li > a > .lab-topic) > li { margin: 0; }
-.prose ul:has(> li > a > .lab-topic) > li + li { margin-top: var(--s-3); }
-.prose li > a:has(> .lab-topic) { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) auto; column-gap: var(--s-3); text-decoration: none; }
-.prose li > a:has(> .lab-topic)::after { content: "↗"; color: var(--muted); }
-.prose li > a:has(> .lab-topic):hover::after { color: var(--action); }
-.prose li > a:has(> .lab-topic):hover .lab-topic { color: var(--ink); text-decoration: underline; text-decoration-color: var(--action); text-underline-offset: 3px; }
+/* a course's labs, one compact row each: the number in a fixed column, the topic after it in the muted colour
+   between brackets drawn here (brackets typed in the text would read as a placeholder to system.js), an arrow
+   when the lab links to its activity; the worksheet title under the topic opens to its objectives or task */
+.prose .labs { list-style: none; padding: 0; }
+.prose .labs > li { margin: 0; }
+.prose .labs > li + li { margin-top: var(--s-3); }
+.prose .lab-row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) auto; column-gap: var(--s-3); color: var(--ink); text-decoration: none; }
+.prose a.lab-row::after { content: "↗"; color: var(--muted); }
+.prose a.lab-row:hover::after { color: var(--action); }
+.prose a.lab-row:hover .lab-topic { color: var(--ink); text-decoration: underline; text-decoration-color: var(--action); text-underline-offset: 3px; }
 .prose .lab-topic { color: var(--muted); }
 .prose .lab-topic::before { content: "["; margin-right: .1em; }
 .prose .lab-topic::after { content: "]"; margin-left: .1em; }
@@ -109,6 +109,6 @@
 .prose .labs details ul { margin: var(--s-1, 4px) 0 var(--s-2); padding-left: 1.1em; list-style: disc; }
 .prose .labs details li + li { margin-top: .1em; }
 @media (max-width: 639px) {
-  .prose li > a:has(> .lab-topic) { grid-template-columns: 4.5em minmax(0, 1fr) auto; }
+  .prose .lab-row { grid-template-columns: 4.5em minmax(0, 1fr) auto; }
   .prose .labs details { margin-left: calc(4.5em + var(--s-3)); }
 }
