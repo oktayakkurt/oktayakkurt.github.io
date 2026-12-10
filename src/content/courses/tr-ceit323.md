@@ -10,4 +10,4 @@ Uygulama ODTÜ kişisel sayfamda yayımlanıyor; bağlantı onu orada açar.
 
 ## Lablar
 
-- [Lab 5: X-ray Game](https://users.metu.edu.tr/oakkurt/story.html)
+- [Lab 5 [X-ray oyunu]](https://users.metu.edu.tr/oakkurt/story.html)

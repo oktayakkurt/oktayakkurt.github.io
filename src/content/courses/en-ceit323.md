@@ -10,4 +10,4 @@ The activity is hosted on my METU personal page; the link opens it there.
 
 ## Labs
 
-- [Lab 5: X-ray Game](https://users.metu.edu.tr/oakkurt/story.html)
+- [Lab 5 [X-ray game]](https://users.metu.edu.tr/oakkurt/story.html)

@@ -10,5 +10,5 @@ order: 0
 
 ## Lab 1
 
-- [Lab 1, bölüm 1](https://users.metu.edu.tr/oakkurt/Ceit133/Lab1/ceit133_lab1.html)
-- [Lab 1, bölüm 2](https://users.metu.edu.tr/oakkurt/Ceit133/Lab1/lab1_part2.html)
+- [Lab 1, bölüm 1 [HTML ile ilk web sayfası]](https://users.metu.edu.tr/oakkurt/Ceit133/Lab1/ceit133_lab1.html)
+- [Lab 1, bölüm 2 [HTML ile portfolyo sayfası]](https://users.metu.edu.tr/oakkurt/Ceit133/Lab1/lab1_part2.html)
