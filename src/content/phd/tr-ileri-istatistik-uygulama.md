@@ -6,6 +6,7 @@ topic: "Doğrusal Regresyon"
 summary: "Ders kapsamında hazırladığım regresyon uygulaması ve çözümlü örnek."
 date: 2025-03-15
 order: 1
+translation: en-advanced-statistics
 ---
 
 ## Uygulama
@@ -27,5 +28,3 @@ Bir veri kümesi üzerinde en küçük kareler yöntemiyle regresyon katsayılar
 model <- lm(y ~ x1 + x2, data = veri)
 summary(model)
 ```
-
-Detaylı açıklamaları ve tabloları buraya ekleyebilirsiniz.

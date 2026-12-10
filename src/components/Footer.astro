@@ -1,6 +1,7 @@
 ---
 import { useTranslations, localizedPath, languages, type Lang } from '../i18n/ui';
 import { site } from '../config';
+import { switchPath } from '../i18n/switch';
 import Socials from './Socials.astro';
 interface Props { lang: Lang; home?: boolean; }
 const { lang, home = false } = Astro.props;
@@ -8,7 +9,7 @@ const t = useTranslations(lang);
 const p = (path: string) => localizedPath(lang, path);
 const year = new Date().getFullYear();
 const otherLang: Lang = lang === 'tr' ? 'en' : 'tr';
-const currentPath = Astro.url.pathname.replace(/^\/en/, '') || '/';
+const switchHref = await switchPath(otherLang, Astro.url.pathname);
 // the footer row fills the 12 columns: the name column takes what the 2-column link groups leave
 const ledeSpan = 12 - 2 * (site.links.length > 0 ? 4 : 3);
 const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
@@ -60,7 +61,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
         <div class="span-2 footer__col">
           <h3>{t('footer.lang')}</h3>
           <ul>
-            <li><a href={localizedPath(otherLang, currentPath)} hreflang={otherLang} lang={otherLang}>{languages[otherLang]}</a></li>
+            <li><a href={switchHref} hreflang={otherLang} lang={otherLang}>{languages[otherLang]}</a></li>
           </ul>
         </div>
       </div>

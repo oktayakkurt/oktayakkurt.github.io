@@ -6,6 +6,7 @@ topic: "Linear Regression"
 summary: "A worked regression example I prepared for a graduate course."
 date: 2025-03-15
 order: 1
+translation: tr-ileri-istatistik-uygulama
 ---
 
 ## Exercise

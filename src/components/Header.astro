@@ -1,6 +1,7 @@
 ---
 import { useTranslations, localizedPath, languages, type Lang } from '../i18n/ui';
 import { site } from '../config';
+import { switchPath } from '../i18n/switch';
 
 interface Props {
   lang: Lang;
@@ -22,8 +23,7 @@ const nav = [
 
 // Karşı dilin aynı sayfasına bağlantı
 const otherLang: Lang = lang === 'tr' ? 'en' : 'tr';
-const currentPath = Astro.url.pathname.replace(/^\/en/, '') || '/';
-const switchHref = localizedPath(otherLang, currentPath);
+const switchHref = await switchPath(otherLang, Astro.url.pathname);
 ---
 
 <header class="nav nav--centre">

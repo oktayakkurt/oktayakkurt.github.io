@@ -2,6 +2,8 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const lang = z.enum(['tr', 'en']);
+// öbür dildeki aynı içeriğin kimliği (dosya adı), adları dil önekinden farklıysa: dil düğmesi oraya gider
+const translation = z.string().optional();
 
 // Yayınlar / Makaleler
 const publications = defineCollection({
@@ -31,6 +33,7 @@ const courses = defineCollection({
     level: z.enum(['lisans', 'yuksek-lisans', 'doktora']).optional(),
     summary: z.string().optional(),
     order: z.number().default(0),
+    translation,
   }),
 });
 
@@ -45,6 +48,7 @@ const phd = defineCollection({
     summary: z.string().optional(),
     date: z.coerce.date().optional(),
     order: z.number().default(0),
+    translation,
   }),
 });
 
@@ -58,6 +62,7 @@ const blog = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    translation,
   }),
 });
 
