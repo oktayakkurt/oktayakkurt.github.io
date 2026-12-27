@@ -14,7 +14,7 @@ export const ui = {
     'nav.courses': 'Dersler',
     'nav.phd': 'Notlar',
     'nav.blog': 'Blog',
-    'nav.algo': 'Veri Yapıları ve Algoritmalar',
+    'nav.algo': 'VY ve Algoritmalar',
     'nav.menu': 'Menü',
     'nav.skip': 'İçeriğe geç',
     'nav.main': 'Ana menü',
